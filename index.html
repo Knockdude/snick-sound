@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snick Sound</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="title">Snick Sound</h1>
+    </header>
+
+    <main class="galeria">
+      <div class="cancion">
+        <img src="mistake.png" alt="Mistake Portada" />
+        <p class="nombre-cancion">Mistake</p>
+        <p class="artista">lots of hands</p>
+        <audio controls src="Mistake.mp3">
+          Tu navegador no soporta el audio.
+        </audio>
+      </div>
+
+      <div class="cancion">
+        <img src="buttercup.png" alt="buttercup portada" />
+        <p class="nombre-cancion">Buttercup</p>
+        <p class="artista">Jack Stauber</p>
+        <audio controls src="Buttercup.mp3">
+          Tu navegador no soporta el audio.
+        </audio>
+      </div>
+
+      <div class="cancion">
+        <img src="callme.png" alt="Call Me Portada" />
+        <p class="nombre-cancion">Call Me</p>
+        <p class="artista">90s flav</p>
+        <audio controls src="Callme.mp3">
+          Tu navegador no soporta el audio.
+        </audio>
+      </div>
+
+            <div class="cancion">
+        <img src="wfiskeleton.1.png" alt="Portada de canción" />
+        <p class="nombre-cancion">Nope your too late i already died</p>
+        <p class="artista">WifiSkeleton</p>
+        <audio controls src="WifiSkeleton.1.mp3">
+          Tu navegador no soporta el audio.
+        </audio>
+      </div>
+
+            <div class="cancion">
+        <img src="insomniac.png" alt="Portada de canción" />
+        <p class="nombre-cancion">Insomniac</p>
+        <p class="artista">Memo Boy</p>
+        <audio controls src="insomniac.mp3">
+          Tu navegador no soporta el audio.
+        </audio>
+      </div>
+      <!-- Para mas canciones se repite este segmento de html, ok mateo del future futuro? -->
+    </main>
+    <!-- Ventana de publicidad -->
+    <aside class="publicidad" id="publicidad" aria-label="Publicidad">
+      <span class="publicidad-etiqueta">Publicidad</span>
+      <a class="publicidad-contenido" href="#" target="_blank" rel="noopener sponsored">
+        Tu anuncio aquí
+      </a>
+      <button type="button" class="publicidad-cerrar" id="cerrar-publicidad" aria-label="Cerrar publicidad">&times;</button>
+    </aside>
+
+    <script>
+      const audios = document.querySelectorAll('audio');
+      audios.forEach(audio => {
+        audio.addEventListener('play', () => {
+          audios.forEach(otroAudio => {
+            if (otroAudio !== audio) otroAudio.pause();
+          });
+        });
+      });
+
+      const publicidad = document.getElementById('publicidad');
+      document.getElementById('cerrar-publicidad').addEventListener('click', () => {
+        publicidad.remove();
+        document.body.classList.add('sin-publicidad');
+      });
+    </script>
+  </body>
+</html>
